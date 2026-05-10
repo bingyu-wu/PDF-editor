@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF 工具 - 拆分、合併與轉換</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="src/styles/style.css">
+</head>
+<body>
+    <div class="container py-4">
+        <header class="mb-4">
+            <h1 class="text-center mb-4">
+                <i class="bi bi-file-pdf"></i> PDF 工具 - 拆分、合併與轉換
+            </h1>
+            
+            <!-- 安全聲明 -->
+            <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+                <i class="bi bi-shield-check fs-4 me-3"></i>
+                <div>
+                    <strong>100% 安全保證</strong> - 所有 PDF 處理均在您的瀏覽器本地完成，檔案不會上傳到任何伺服器，確保您的隱私與資料安全。
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+                <button id="splitModeBtn" class="btn btn-primary active">
+                    <i class="bi bi-scissors"></i> 拆分 PDF
+                </button>
+                <button id="mergeModeBtn" class="btn btn-outline-primary">
+                    <i class="bi bi-union"></i> 合併 PDF
+                </button>
+                <button id="pdfToImageModeBtn" class="btn btn-outline-primary">
+                    <i class="bi bi-file-image"></i> PDF 轉圖片
+                </button>
+                <button id="imageToPdfModeBtn" class="btn btn-outline-primary">
+                    <i class="bi bi-file-earmark-pdf"></i> 圖片轉 PDF
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- 上傳區域 -->
+            <div id="uploadArea" class="upload-area mb-4">
+                <input type="file" id="fileInput" accept=".pdf" class="d-none">
+                <div class="text-center p-5">
+                    <i class="bi bi-cloud-upload fs-1 text-primary"></i>
+                    <p id="uploadHint" class="mt-3 mb-2">拖放 PDF 檔案到此處，或點擊上傳</p>
+                    <button id="selectFileBtn" class="btn btn-primary">
+                        選擇檔案
+                    </button>
+                </div>
+            </div>
+
+            <!-- 檔案列表 -->
+            <div id="fileListContainer" class="d-none mb-4">
+                <h5>已上傳的檔案</h5>
+                <div id="fileList" class="list-group"></div>
+            </div>
+
+            <!-- 拆分選項 -->
+            <div id="splitOptions" class="card mb-4 d-none">
+                <div class="card-body">
+                    <h5 class="card-title">拆分選項</h5>
+                    <div class="mb-3">
+                        <label class="form-label">選擇拆分方式：</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="splitType" id="splitAll" value="all" checked>
+                            <label class="form-check-label" for="splitAll">
+                                全部拆分（每頁獨立）
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="splitType" id="splitRange" value="range">
+                            <label class="form-check-label" for="splitRange">
+                                自訂範圍拆分
+                            </label>
+                        </div>
+                    </div>
+                    <div id="rangeInputContainer" class="mb-3 d-none">
+                        <label for="rangeInput" class="form-label">頁面範圍（例如：1-3, 5, 7-9）：</label>
+                        <input type="text" class="form-control" id="rangeInput" placeholder="1-3, 5, 7-9">
+                        <div class="form-text">請輸入要拆分的頁面範圍，用逗號分隔</div>
+                    </div>
+                    <button id="executeSplitBtn" class="btn btn-success">
+                        <i class="bi bi-scissors"></i> 開始拆分
+                    </button>
+                </div>
+            </div>
+
+            <!-- 合併選項 -->
+            <div id="mergeOptions" class="card mb-4 d-none">
+                <div class="card-body">
+                    <h5 class="card-title">合併選項</h5>
+                    <p class="text-muted">拖動檔案可調整合併順序</p>
+                    <button id="executeMergeBtn" class="btn btn-success">
+                        <i class="bi bi-union"></i> 開始合併
+                    </button>
+                </div>
+            </div>
+
+            <!-- PDF 轉圖片選項 -->
+            <div id="pdfToImageOptions" class="card mb-4 d-none">
+                <div class="card-body">
+                    <h5 class="card-title">轉換選項</h5>
+                    <div class="mb-3">
+                        <label class="form-label">輸出格式：</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="imageFormat" id="formatPng" value="png" checked>
+                            <label class="form-check-label" for="formatPng">
+                                PNG（高品質，檔案較大）
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="imageFormat" id="formatJpg" value="jpg">
+                            <label class="form-check-label" for="formatJpg">
+                                JPG（壓縮格式，檔案較小）
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="imageQuality" class="form-label">圖片品質：<span id="qualityValue">90</span>%</label>
+                        <input type="range" class="form-range" id="imageQuality" min="50" max="100" value="90">
+                    </div>
+                    <button id="executePdfToImageBtn" class="btn btn-success">
+                        <i class="bi bi-file-image"></i> 開始轉換
+                    </button>
+                </div>
+            </div>
+
+            <!-- 圖片轉 PDF 選項 -->
+            <div id="imageToPdfOptions" class="card mb-4 d-none">
+                <div class="card-body">
+                    <h5 class="card-title">轉換選項</h5>
+                    <p class="text-muted">拖動圖片可調整順序</p>
+                    <div class="mb-3">
+                        <label class="form-label">頁面尺寸：</label>
+                        <select class="form-select" id="pageSize">
+                            <option value="auto">自動（依圖片尺寸）</option>
+                            <option value="a4">A4</option>
+                            <option value="letter">Letter</option>
+                        </select>
+                    </div>
+                    <button id="executeImageToPdfBtn" class="btn btn-success">
+                        <i class="bi bi-file-earmark-pdf"></i> 開始轉換
+                    </button>
+                </div>
+            </div>
+
+            <!-- 進度指示器 -->
+            <div id="progressContainer" class="d-none mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">處理中...</h5>
+                        <div class="progress mb-2">
+                            <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <p id="progressMessage" class="text-muted mb-0">準備中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 結果區域 -->
+            <div id="resultContainer" class="d-none">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">
+                            <i class="bi bi-check-circle"></i> 處理完成
+                        </h5>
+                        <div id="resultList"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="mt-5 pt-4 border-top text-center text-muted">
+            <div class="row mb-3">
+                <div class="col-md-4 mb-3">
+                    <i class="bi bi-lock-fill fs-3 text-success"></i>
+                    <h6 class="mt-2">本地處理</h6>
+                    <small>檔案不離開您的電腦</small>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <i class="bi bi-eye-slash-fill fs-3 text-success"></i>
+                    <h6 class="mt-2">零追蹤</h6>
+                    <small>不收集任何個人資料</small>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <i class="bi bi-lightning-charge-fill fs-3 text-success"></i>
+                    <h6 class="mt-2">快速高效</h6>
+                    <small>無需等待上傳下載</small>
+                </div>
+            </div>
+            <p class="small">&copy; 2026 PDF 工具 - 保護您的隱私</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="src/app.js"></script>
+</body>
+</html>

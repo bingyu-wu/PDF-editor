@@ -1,0 +1,890 @@
+/* 全域樣式 - Adobe 風格增強版 */
+:root {
+    /* Adobe 品牌色 */
+    --adobe-red: #EB1000;
+    --adobe-red-light: #FF2E1F;
+    --adobe-dark-red: #C41E00;
+    --adobe-red-glow: rgba(235, 16, 0, 0.15);
+
+    /* 背景色彩系統 */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #fafbfc;
+    --bg-gradient: linear-gradient(135deg, #fafbfc 0%, #f1f3f5 100%);
+
+    /* 文字色彩 */
+    --text-primary: #1a1a1a;
+    --text-secondary: #64748b;
+    --text-tertiary: #94a3b8;
+
+    /* 邊框色彩 */
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+
+    /* 卡片樣式 */
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --card-border: rgba(226, 232, 240, 0.8);
+
+    /* 陰影系統 - 更精緻的多層陰影 */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.06);
+    --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.08);
+
+    /* 特殊效果 */
+    --blur-sm: blur(8px);
+    --blur-md: blur(12px);
+    --backdrop-filter: blur(12px) saturate(180%);
+}
+
+/* 深色模式 - 改進的色彩對比和視覺效果 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* 背景色彩 */
+        --bg-primary: #0f1117;
+        --bg-secondary: #1a1d29;
+        --bg-tertiary: #1f2332;
+        --bg-gradient: linear-gradient(135deg, #1a1d29 0%, #13151f 100%);
+
+        /* 文字色彩 */
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-tertiary: #64748b;
+
+        /* 邊框色彩 */
+        --border-color: #2d3748;
+        --border-hover: #3d4a5c;
+
+        /* 卡片樣式 */
+        --card-bg: rgba(31, 35, 50, 0.8);
+        --card-border: rgba(45, 55, 72, 0.6);
+
+        /* 陰影系統 */
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
+        --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.7), 0 4px 8px rgba(0, 0, 0, 0.5);
+        --shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.8), 0 8px 16px rgba(0, 0, 0, 0.6);
+
+        /* Adobe 紅色在深色模式下的發光效果 */
+        --adobe-red-glow: rgba(235, 16, 0, 0.25);
+    }
+}
+
+/* 平滑過渡效果 */
+* {
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 減少動畫偏好 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+    max-width: 1200px;
+}
+
+/* Header 樣式 - 增強視覺效果 */
+header h1 {
+    color: var(--text-primary);
+    font-weight: 800;
+    letter-spacing: -1px;
+    font-size: 2.25rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+header h1 i {
+    color: var(--adobe-red);
+    filter: drop-shadow(0 2px 8px var(--adobe-red-glow));
+    animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 2px 8px var(--adobe-red-glow));
+    }
+
+    50% {
+        filter: drop-shadow(0 4px 16px rgba(235, 16, 0, 0.3));
+    }
+}
+
+/* 安全聲明 - 玻璃擬態卡片 */
+.alert-success {
+    background: var(--card-bg);
+    backdrop-filter: var(--backdrop-filter);
+    -webkit-backdrop-filter: var(--backdrop-filter);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid #10b981;
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+}
+
+.alert-success:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* 按鈕樣式 - Adobe 風格增強版 */
+.btn-primary {
+    background: linear-gradient(135deg, var(--adobe-red) 0%, var(--adobe-dark-red) 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-sm), 0 4px 12px var(--adobe-red-glow);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--adobe-red-light) 0%, var(--adobe-red) 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md), 0 8px 20px var(--adobe-red-glow);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm), 0 2px 8px var(--adobe-red-glow);
+}
+
+.btn-primary.active {
+    background: linear-gradient(135deg, var(--adobe-red) 0%, var(--adobe-dark-red) 100%);
+    box-shadow: 0 0 0 3px var(--adobe-red-glow), var(--shadow-md);
+}
+
+.btn-outline-primary {
+    color: var(--adobe-red);
+    border: 2px solid var(--card-border);
+    background: var(--card-bg);
+    backdrop-filter: var(--backdrop-filter);
+    -webkit-backdrop-filter: var(--backdrop-filter);
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-xs);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.btn-outline-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: var(--adobe-red);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+    z-index: -1;
+}
+
+.btn-outline-primary:hover::before {
+    width: 300%;
+    height: 300%;
+}
+
+.btn-outline-primary:hover {
+    border-color: var(--adobe-red);
+    color: #ffffff;
+    box-shadow: var(--shadow-md), 0 4px 12px var(--adobe-red-glow);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 12px;
+    padding: 14px 32px;
+    box-shadow: var(--shadow-sm), 0 4px 12px rgba(16, 185, 129, 0.2);
+    cursor: pointer;
+}
+
+.btn-success:hover {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg), 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+.btn-success:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm), 0 2px 8px rgba(16, 185, 129, 0.2);
+}
+
+.btn-danger {
+    background-color: transparent;
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-danger:hover {
+    background-color: #ef4444;
+    border-color: #ef4444;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+    border-radius: 6px;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.875rem;
+}
+
+/* 上傳區域 - Adobe 風格玻璃擬態 */
+.upload-area {
+    border: 3px dashed var(--border-color);
+    border-radius: 24px;
+    background: var(--card-bg);
+    backdrop-filter: var(--backdrop-filter);
+    -webkit-backdrop-filter: var(--backdrop-filter);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.upload-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, var(--adobe-red-glow) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.upload-area:hover {
+    border-color: var(--adobe-red);
+    border-style: solid;
+    box-shadow: var(--shadow-lg), 0 0 30px var(--adobe-red-glow);
+    transform: translateY(-4px);
+}
+
+.upload-area:hover::before {
+    opacity: 1;
+}
+
+.upload-area.drag-over {
+    border-color: var(--adobe-red);
+    border-style: solid;
+    background: linear-gradient(135deg, var(--card-bg) 0%, var(--bg-tertiary) 100%);
+    transform: scale(1.02);
+    box-shadow: var(--shadow-xl), 0 0 40px var(--adobe-red-glow);
+}
+
+.upload-area.drag-over::before {
+    opacity: 1;
+}
+
+.upload-area i {
+    color: var(--adobe-red);
+    filter: drop-shadow(0 4px 12px var(--adobe-red-glow));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.upload-area p {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* 卡片樣式 - 玻璃擬態效果 */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: var(--backdrop-filter);
+    -webkit-backdrop-filter: var(--backdrop-filter);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.card-title {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.card-body {
+    padding: 2rem;
+}
+
+/* 檔案列表 */
+.list-group {
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    background: var(--card-bg);
+    backdrop-filter: var(--backdrop-filter);
+    -webkit-backdrop-filter: var(--backdrop-filter);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    margin-bottom: 0;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.file-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--adobe-red);
+    transform: scaleY(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.file-item:hover::before {
+    transform: scaleY(1);
+}
+
+.file-item:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateX(4px);
+    border-color: var(--border-hover);
+}
+
+.file-item.dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.file-item-icon {
+    font-size: 2.75rem;
+    margin-right: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background: var(--bg-tertiary);
+}
+
+.file-item-icon .bi-file-pdf-fill {
+    color: var(--adobe-red);
+    filter: drop-shadow(0 2px 4px var(--adobe-red-glow));
+}
+
+.file-item-icon .bi-file-image-fill {
+    color: #10b981;
+    filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.2));
+}
+
+.file-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-item-name {
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-item-meta {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.file-item-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.file-item-actions {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+}
+
+/* 拖放排序游標 */
+.file-item[draggable="true"] {
+    cursor: move;
+}
+
+/* 表單樣式 - 玻璃擬態效果 */
+.form-control,
+.form-select {
+    background: var(--card-bg);
+    backdrop-filter: var(--backdrop-filter);
+    -webkit-backdrop-filter: var(--backdrop-filter);
+    border: 2px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: var(--card-bg);
+    border-color: var(--adobe-red);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 4px var(--adobe-red-glow), var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.form-control::placeholder {
+    color: var(--text-tertiary);
+}
+
+.form-range {
+    height: 8px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.form-range::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, var(--adobe-red) 0%, var(--adobe-dark-red) 100%);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-md), 0 0 0 4px var(--adobe-red-glow);
+    transition: all 0.2s;
+}
+
+.form-range::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: var(--shadow-lg), 0 0 0 6px var(--adobe-red-glow);
+}
+
+.form-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, var(--adobe-red) 0%, var(--adobe-dark-red) 100%);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-md), 0 0 0 4px var(--adobe-red-glow);
+    transition: all 0.2s;
+}
+
+.form-range::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: var(--shadow-lg), 0 0 0 6px var(--adobe-red-glow);
+}
+
+.form-range::-webkit-slider-runnable-track {
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.form-range::-moz-range-track {
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.form-check-input:checked {
+    background: linear-gradient(135deg, var(--adobe-red) 0%, var(--adobe-dark-red) 100%);
+    border-color: var(--adobe-red);
+    box-shadow: 0 0 0 3px var(--adobe-red-glow);
+}
+
+.form-check-input:hover {
+    border-color: var(--adobe-red);
+    box-shadow: 0 0 0 3px var(--adobe-red-glow);
+}
+
+.form-check-label {
+    color: var(--text-primary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+.form-text {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+/* 進度條 - 現代化設計 */
+.progress {
+    height: 32px;
+    background: var(--bg-tertiary);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--adobe-red) 0%, var(--adobe-red-light) 100%);
+    font-weight: 700;
+    font-size: 0.875rem;
+    box-shadow: 0 0 20px var(--adobe-red-glow);
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* 結果區域 */
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.2s;
+}
+
+.result-item:hover {
+    background: var(--bg-tertiary);
+    padding-left: 24px;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-item strong {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.result-item small {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+}
+
+.result-item .btn {
+    box-shadow: var(--shadow-sm);
+}
+
+/* 頁尾樣式 - 增強版 */
+footer {
+    background: var(--card-bg);
+    backdrop-filter: var(--backdrop-filter);
+    -webkit-backdrop-filter: var(--backdrop-filter);
+    margin: 0 -15px;
+    padding: 48px 15px 32px;
+    border-top: 2px solid var(--border-color);
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+    margin-top: 64px;
+}
+
+footer .col-md-4 {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 24px;
+    border-radius: 16px;
+}
+
+footer .col-md-4:hover {
+    transform: translateY(-8px);
+    background: var(--bg-tertiary);
+    box-shadow: var(--shadow-md);
+}
+
+footer i {
+    color: #10b981;
+    filter: drop-shadow(0 2px 8px rgba(16, 185, 129, 0.2));
+    transition: transform 0.3s;
+}
+
+footer .col-md-4:hover i {
+    transform: scale(1.1) rotate(5deg);
+}
+
+footer h6 {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 16px;
+}
+
+footer small {
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+footer p {
+    color: var(--text-secondary);
+    margin-top: 24px;
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .file-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .file-item-icon {
+        margin-bottom: 10px;
+    }
+
+    .file-item-actions {
+        margin-top: 15px;
+        width: 100%;
+    }
+
+    .file-item-actions button {
+        flex: 1;
+    }
+
+    header h1 {
+        font-size: 1.75rem;
+    }
+
+    .d-flex.justify-content-center.gap-3 {
+        flex-wrap: wrap;
+    }
+
+    .d-flex.justify-content-center.gap-3 .btn {
+        font-size: 0.875rem;
+        padding: 8px 16px;
+    }
+}
+
+/* 文字顏色覆蓋 Bootstrap */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+.text-success {
+    color: #10b981 !important;
+}
+
+/* 確保 Bootstrap 元件適應深色模式 */
+@media (prefers-color-scheme: dark) {
+    .modal-content {
+        background-color: var(--card-bg);
+        color: var(--text-primary);
+    }
+
+    .modal-header {
+        border-bottom-color: var(--border-color);
+    }
+
+    .modal-footer {
+        border-top-color: var(--border-color);
+    }
+}
+
+/* 捲軸美化 */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 6px;
+    border: 2px solid var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+/* 選取文字樣式 */
+::selection {
+    background: var(--adobe-red-glow);
+    color: var(--adobe-red);
+}
+
+::-moz-selection {
+    background: var(--adobe-red-glow);
+    color: var(--adobe-red);
+}
+
+/* 焦點樣式統一 */
+*:focus-visible {
+    outline: 2px solid var(--adobe-red);
+    outline-offset: 2px;
+}
+
+/* 工具提示文字動畫 */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fade-in 0.5s ease-out;
+}
+
+/* 額外的狀態樣式 */
+.loading {
+    pointer-events: none;
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* SVG 圖示統一樣式 */
+svg {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* 改善表單驗證視覺回饋 */
+.is-invalid {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+
+.is-valid {
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2) !important;
+}
+
+/* 頁面載入動畫 */
+@keyframes page-load {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container {
+    animation: page-load 0.6s ease-out;
+}
